@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrailleBridge</title>
+  <meta name="description" content="BrailleBridge helps parents, family and friends of people who are visually impaired learn basic English Braille.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home">
+      BrailleBridge
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#learn">Learn Braille</a></li>
+        <li><a href="#practice">Practice</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HOME -->
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="hero-text">
+          <h1 tabindex="-1">BrailleBridge</h1>
+          <p class="hero-tagline">Understand Braille, one dot at a time.</p>
+          <p>
+            Welcome! BrailleBridge is a gentle place for parents, family and
+            friends of people who are visually impaired to start reading basic
+            English Braille. No experience needed. Press a few keys, watch the
+            dots appear, and see which letter they make.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#practice">Start practicing</a>
+            <a class="button button-secondary" href="#about">About BrailleBridge</a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <!-- Static example: dots 1 and 2 = the letter B -->
+          <div class="cell cell-static" role="img" aria-label="A Braille cell with dots 1 and 2 raised">
+            <span class="cell-dot is-active">1</span>
+            <span class="cell-dot is-active">2</span>
+            <span class="cell-dot">3</span>
+            <span class="cell-dot">4</span>
+            <span class="cell-dot">5</span>
+            <span class="cell-dot">6</span>
+          </div>
+          <figcaption>Dots 1 and 2 make the letter <strong>B</strong>.</figcaption>
+        </figure>
+      </div>
+
+      <h2 class="section-heading">How practice works</h2>
+      <ol class="steps">
+        <li class="card"><h3>Meet the six dots</h3><p>Every Braille letter is a pattern of up to six dots in two columns of three.</p></li>
+        <li class="card"><h3>Press the keys</h3><p>Use your numpad to add dots one at a time. The order does not matter.</p></li>
+        <li class="card"><h3>See the letter</h3><p>The matching letter appears right away, in large type.</p></li>
+      </ol>
+    </section>
+
+    <!-- LEARN (placeholder) -->
+    <section id="learn" class="page" hidden>
+      <h2 tabindex="-1">Learn Braille</h2>
+      <div class="card placeholder">
+        <p>Letter-by-letter lessons are coming soon.</p>
+        <p>In the meantime, you can already try building letters yourself.</p>
+        <a class="button button-primary" href="#practice">Go to Practice</a>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="practice" class="page" hidden>
+      <h2 tabindex="-1">Practice</h2>
+      <p class="intro">
+        Press the number keys below to add dots to the cell. You can also
+        click a dot. Try <strong>7</strong> then <strong>4</strong> to make the letter B.
+      </p>
+
+      <div class="practice-grid">
+        <div class="card">
+          <h3>Your Braille cell</h3>
+          <div class="cell cell-practice">
+            <button type="button" class="cell-dot" data-dot="1" aria-pressed="false" aria-label="Dot 1">1</button>
+            <button type="button" class="cell-dot" data-dot="2" aria-pressed="false" aria-label="Dot 2">2</button>
+            <button type="button" class="cell-dot" data-dot="3" aria-pressed="false" aria-label="Dot 3">3</button>
+            <button type="button" class="cell-dot" data-dot="4" aria-pressed="false" aria-label="Dot 4">4</button>
+            <button type="button" class="cell-dot" data-dot="5" aria-pressed="false" aria-label="Dot 5">5</button>
+            <button type="button" class="cell-dot" data-dot="6" aria-pressed="false" aria-label="Dot 6">6</button>
+          </div>
+          <p class="dots-line">Dots entered: <strong id="dots-output">None yet</strong></p>
+          <div class="button-row">
+            <button type="button" id="backspace-button" class="button button-secondary">Backspace</button>
+            <button type="button" id="clear-button" class="button button-secondary">Clear</button>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <h3>Translated letter</h3>
+          <div class="result-letter" id="letter-output" aria-live="polite">&ndash;</div>
+          <p class="result-message" id="message-output" aria-live="polite">Press a key to add your first dot.</p>
+        </div>
+      </div>
+
+      <div class="card key-guide">
+        <h3>Which key is which dot?</h3>
+        <div class="key-guide-layout">
+          <table>
+            <caption class="visually-hidden">Numpad key to Braille dot</caption>
+            <thead><tr><th scope="col">Numpad key</th><th scope="col">Braille dot</th></tr></thead>
+            <tbody>
+              <tr><td>7</td><td>Dot 1</td></tr>
+              <tr><td>4</td><td>Dot 2</td></tr>
+              <tr><td>1</td><td>Dot 3</td></tr>
+              <tr><td>8</td><td>Dot 4</td></tr>
+              <tr><td>5</td><td>Dot 5</td></tr>
+              <tr><td>2</td><td>Dot 6</td></tr>
+            </tbody>
+          </table>
+          <p>
+            The keys sit in the same shape as the dots: the left column of the
+            numpad (7, 4, 1) is the left column of the cell, and the middle
+            column (8, 5, 2) is the right column. No numpad? The number row
+            works too, or just click the dots.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">BrailleBridge</footer>
+
+  <script src="js/braille-data.js"></script>
+  <script src="js/braille-input.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>
