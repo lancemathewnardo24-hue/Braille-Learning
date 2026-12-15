@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Braille learning</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <nav class="module-nav" role="tablist" aria-label="Braille learning modules">
+      <button id="learn-tab" class="module-tab" type="button" role="tab" aria-selected="true" aria-controls="learn-panel" tabindex="0">Learn letters</button>
+      <button id="practice-tab" class="module-tab" type="button" role="tab" aria-selected="false" aria-controls="practice-panel" tabindex="-1">Practice letters</button>
+      <button id="word-tab" class="module-tab" type="button" role="tab" aria-selected="false" aria-controls="word-panel" tabindex="-1">Build words</button>
+    </nav>
+
+    <p id="key-status" class="key-help status" role="status">Ready for keyboard input.</p>
+
+    <section id="learn-panel" class="panel" role="tabpanel" aria-labelledby="learn-tab" tabindex="0">
+      <h1 id="learn-title">Learn a letter</h1>
+      <p id="learn-description" class="hint" aria-live="polite"></p>
+      <p class="key-help">Press a letter on your keyboard, or choose one below.</p>
+      <div id="alphabet" class="alphabet" role="group" aria-label="Choose a letter"></div>
+      <div class="learn-layout">
+        <div class="letter-card">
+          <span id="learn-letter" class="big-letter"></span>
+          <div class="braille-symbol">
+            <div id="learn-dots" class="dot-cell" role="img"></div>
+            <span id="learn-dots-text" class="hint"></span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="previous-letter" class="secondary" type="button">Previous</button>
+          <button id="next-letter" class="primary" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice-panel" class="panel" role="tabpanel" aria-labelledby="practice-tab" tabindex="0" hidden>
+      <h2 id="practice-title">Practice with the keypad</h2>
+      <div class="audio-controls">
+        <button id="repeat-instructions" class="secondary" type="button">Hear instructions</button>
+        <label for="speech-rate">Speech speed
+          <select id="speech-rate">
+            <option value="0.65">Slow</option>
+            <option value="0.85" selected>Normal</option>
+            <option value="1.1">Fast</option>
+          </select>
+        </label>
+      </div>
+      <div class="audio-controls"><label for="level">Level
+        <select id="level"><option value="beginner">Beginner (A–J, with hints)</option><option value="intermediate">Intermediate (A–T)</option><option value="challenge" selected>Challenge (A–Z)</option></select>
+      </label><span id="level-hint" class="hint"></span></div>
+      <p class="hint">Make the letter <span id="practice-target" class="target"></span></p>
+      <div class="practice-layout">
+        <div class="practice-card">
+          <div id="practice-dots" class="dot-cell" role="group" aria-label="Your Braille pattern" tabindex="0"></div>
+          <div class="controls">
+            <button id="check-answer" class="primary" type="button">Check answer</button>
+            <button id="clear-dots" class="secondary" type="button">Clear</button>
+            <button id="new-question" class="secondary" type="button">New letter</button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div>
+          <div id="dot-buttons" class="dot-grid" aria-label="Braille dot buttons"></div>
+        </div>
+      </div>
+      <p class="key-help">Number pad: 7 8 top, 4 5 middle, 1 2 bottom. Enter checks; Backspace clears.</p>
+    </section>
+
+    <section id="word-panel" class="panel word-panel" role="tabpanel" aria-labelledby="word-tab" tabindex="0" hidden>
+      <h2 id="word-title">Build a simple word</h2>
+      <p class="hint">Enter the Braille for each letter in order.</p>
+      <div class="word-layout">
+        <div class="word-challenge">
+          <p class="word-label">Build this word</p>
+          <p id="word-target" class="word-target"></p>
+          <p id="word-progress" class="word-progress" aria-live="polite"></p>
+          <p id="word-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="word-builder">
+          <div id="word-dots" class="dot-cell" role="group" aria-label="Dots for the current letter" tabindex="0"></div>
+          <div id="word-dot-buttons" class="dot-grid" aria-label="Braille dot buttons for word practice"></div>
+          <div class="controls">
+            <button id="submit-word-letter" class="primary" type="button">Enter letter</button>
+            <button id="clear-word-dots" class="secondary" type="button">Clear dots</button>
+            <button id="new-word" class="secondary" type="button">New word</button>
+          </div>
+        </div>
+      </div>
+      <p class="key-help">Number pad: 7, 4, 1 are the left column and 8, 5, 2 the right. Enter submits selected dots; Backspace clears them.</p>
+      <h2 class="type-title">Type a word</h2>
+      <p class="hint">Type on your keyboard or use the letters below. With no dots selected, Backspace removes a letter and Enter says the word.</p>
+      <div class="controls"><button class="secondary" type="button" data-word="cat">CAT</button><button class="secondary" type="button" data-word="dog">DOG</button><button class="secondary" type="button" data-word="book">BOOK</button><button class="secondary" type="button" data-word="hello">HELLO</button></div>
+      <p id="typed-progress" class="feedback" role="status">0 letters entered</p>
+      <div id="typed-cells" class="typed-cells"></div>
+      <div id="word-alphabet" class="alphabet" role="group" aria-label="Type a letter"></div>
+      <div class="controls"><button id="say-word" class="primary" type="button">Say word</button><button id="remove-letter" class="secondary" type="button">Backspace</button><button id="clear-typed" class="secondary" type="button">Clear word</button></div>
+    </section>
+  </main>
+  <script src="js/braille-data.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/dot-cell.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/learn.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/build-words.js"></script>
+  <script src="js/keyboard.js"></script>
+</body>
+</html>
